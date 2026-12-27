@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "echo-dot-clock",
+  "name": "Echo Dot Clock",
+  "version": "1.0.0",
+  "minAndroidSdk": 30,
+  "minAppVersion": "2026.12.41",
+  "entryClass": "me.meiser79.echodotclock.EchoDotClockPlugin",
+  "description": "Lights the Timer and Alarm marks on the Echo Dot with Clock (5th gen)'s display from this kiosk's timers and alarms, and can count a timer down in place of the time. Needs the LineageOS Kiosk Satellite Edition image for the Echo Dot with Clock (cheesecake), whose clock display service takes the marks.",
+  "author": "Peter Meiser",
+  "license": "Apache-2.0",
+  "headless": true,
+  "capabilities": ["host.read"],
+  "settings": [
+    {
+      "key": "timerMark",
+      "title": "Timer mark",
+      "type": "select",
+      "options": ["While a timer runs, is paused or rings", "While a timer runs or rings", "Off"],
+      "default": "While a timer runs, is paused or rings"
+    },
+    {
+      "key": "alarmMark",
+      "title": "Alarm mark",
+      "type": "select",
+      "options": ["When an alarm is set", "While an alarm rings or is snoozed", "Off"],
+      "default": "When an alarm is set"
+    },
+    {
+      "key": "blink",
+      "title": "Blink while ringing",
+      "description": "A mark blinks while its timer or alarm rings.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "countdown",
+      "title": "Show the timer on the display",
+      "description": "The display counts the next timer down in place of the time while one runs, and shows 0:00 while one rings.",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "commands": []
+}
